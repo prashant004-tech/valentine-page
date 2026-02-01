@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #ffd6e8, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(12px);
+      padding: 45px 35px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      max-width: 90%;
+      animation: popIn 1s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      color: #9b003d;
+      font-size: 28px;
+      margin-bottom: 18px;
+      line-height: 1.3;
+    }
+
+    #name {
+      font-weight: 700;
+      border-right: 3px solid #b0004d;
+      padding-right: 5px;
+      animation: blink 0.8s infinite;
+    }
+
+    @keyframes blink {
+      0%,50% { border-color: #b0004d; }
+      51%,100% { border-color: transparent; }
+    }
+
+    p {
+      color: #6d0028;
+      margin-bottom: 25px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 12px 26px;
+      font-size: 15px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+      background: linear-gradient(135deg, #ff4b9b, #ff85b3);
+      color: white;
+      box-shadow: 0 8px 20px rgba(255,75,155,0.4);
+      position: relative;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+    }
+
+    .hidden { display: none; }
+
+    .note {
+      margin-top: 25px;
+      background: rgba(255,255,255,0.35);
+      padding: 20px;
+      border-radius: 18px;
+      font-size: 15px;
+      color: #5c0022;
+      line-height: 1.6;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -30px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.9;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); }
+      100% { transform: translateY(-110vh) scale(1.6); opacity: 0; }
+    }
+
+    /* Floating "No" message style */
+    .no-message {
+      position: absolute;
+      background: rgba(255,255,255,0.85);
+      color: #ff4b9b;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 10;
+      animation: fadeMove 1.2s ease forwards;
+    }
+
+    @keyframes fadeMove {
+      0% { opacity: 0; transform: translateY(0); }
+      10% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-40px); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- FIRST SCREEN -->
+  <div class="container" id="main">
+    <h1>
+      💖 <span id="name"></span>,<br>
+      will you be my Valentine? 💖
+    </h1>
+    <p id="text">I promise smiles, love & unlimited chocolates 🍫</p>
+
+    <div style="margin-top:20px; position: relative;">
+      <button id="yesBtn">Yes 💘</button>
+      <button id="noBtn" style="background:white;color:#ff4b9b;margin-left:10px;">No 🙃</button>
+    </div>
+  </div>
+
+  <!-- YES SCREEN -->
+  <div class="container hidden" id="yesScreen">
+    <h1>Yayyyy!! 💕🥹</h1>
+    <p>Every moment with you feels like magic ✨</p>
+
+    <button id="noteBtn" style="margin-top:15px;">
+      Prash wants to say something 🤔💭
+    </button>
+
+    <div class="note hidden" id="note">
+      <strong>Priya,</strong><br><br>
+      Mujhe honestly kabhi laga nahi tha ki jab main tumse mila, tum meri life ka itna important part ban jaogi.
+      Slowly, without even realizing it you became my comfort space woh jagah jahan main jaa kar bina filter rant kar sakta hoon, aur hamesha thoda halka feel karke wapas aata hoon 🫶✨<br><br>
+      Jab mujhe sabse zyada break chahiye hota hai, tab main tumhe hi chahta hoon. 
+      Because you’ve become that person with whom I can talk about anything, deep conversations se leke, bina kisi wajah ke random aur stupid baaton par hassna 😄✨<br><br>
+      Tumhare saath sab kuch thoda easy lagta hai, thoda calm…  that means more to me than I can properly put into words ❤️
+    </div>
+  </div>
+
+  <script>
+    // Typing name animation
+    const girlName = "Priya";
+    const nameEl = document.getElementById("name");
+    let i = 0;
+    function typeName() {
+      if (i < girlName.length) {
+        nameEl.innerHTML += girlName.charAt(i);
+        i++;
+        setTimeout(typeName, 150);
+      }
+    }
+    typeName();
+
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const main = document.getElementById("main");
+    const yesScreen = document.getElementById("yesScreen");
+    const noteBtn = document.getElementById("noteBtn");
+    const note = document.getElementById("note");
+
+    // Messages for No button
+    const noMessages = [
+      "Are you sure? 🤨",
+      "Really sure?? 😳",
+      "Think again 😌",
+      "Nice try 😏",
+      "No escape 😈"
+    ];
+    let noCount = 0;
+
+    // Hover effect for No button
+    noBtn.addEventListener("mouseover", (e) => {
+      // Show floating message
+      const msg = document.createElement("div");
+      msg.classList.add("no-message");
+      msg.innerText = noMessages[noCount % noMessages.length];
+      noCount++;
+      document.body.appendChild(msg);
+
+      // Position message above button
+      const rect = noBtn.getBoundingClientRect();
+      msg.style.left = rect.left + window.scrollX + rect.width/2 - msg.offsetWidth/2 + "px";
+      msg.style.top = rect.top + window.scrollY - 40 + "px";
+
+      setTimeout(() => msg.remove(), 1200);
+
+      // Move button randomly
+      noBtn.style.transform = `translate(${Math.random()*200-100}px,${Math.random()*200-100}px)`;
+    });
+
+    // Yes button click
+    yesBtn.addEventListener("click", () => {
+      main.classList.add("hidden");
+      yesScreen.classList.remove("hidden");
+    });
+
+    // Show note
+    noteBtn.addEventListener("click", () => {
+      note.classList.remove("hidden");
+      noteBtn.style.display = "none";
+    });
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 24 + 14 + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 9000);
+    }, 450);
+  </script>
+
+</body>
+</html>
